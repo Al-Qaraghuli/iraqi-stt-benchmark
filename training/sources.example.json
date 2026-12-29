@@ -1,0 +1,33 @@
+{
+  "_comment": "Copy to sources.json and edit paths. Only CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0 and own-consented sources are used. See DATA_SOURCES.md.",
+  "benchmark_manifests": ["manifest_clinic.csv", "manifest_restaurant.csv", "manifest_market.csv"],
+  "sources": [
+    {
+      "name": "own_recordings",
+      "license": "own-consented",
+      "base_dir": "data/own",
+      "metadata": "training_manifest.csv",
+      "audio_dir": "audio",
+      "columns": {"audio": "file", "text": "reference", "speaker": "speaker"}
+    },
+    {
+      "name": "masc_iraq",
+      "license": "CC-BY-4.0",
+      "attribution": "MASC: Massive Arabic Speech Corpus (Al-Fetyani et al.), IEEE DataPort, CC BY 4.0",
+      "base_dir": "data/masc",
+      "metadata": "masc_segments.csv",
+      "audio_dir": "audios",
+      "columns": {"audio": "audio_file", "text": "text", "speaker": "channel_id", "start": "start", "end": "end"},
+      "where": {"country": ["iraq", "iq"]}
+    },
+    {
+      "name": "iraqi_tts_corpus",
+      "license": "CC-BY-4.0",
+      "attribution": "Iraqi Dialect TTS Corpus by Hayder Kharrufa (GitHub), CC BY 4.0",
+      "base_dir": "data/iraqi-tts",
+      "metadata": "metadata.csv",
+      "audio_dir": "wavs",
+      "columns": {"audio": "file", "text": "text", "speaker": "speaker"}
+    }
+  ]
+}
